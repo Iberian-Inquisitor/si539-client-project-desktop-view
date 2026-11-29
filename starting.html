@@ -8,6 +8,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Starting Your Experience | UMSI</title>
+  <!-- Google Fonts: Atkinson Hyperlegible and Montserrat, recommended by https://brand.umich.edu/design-resources/typography/ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Montserrat:wght@600;700&amp;display=swap">
   <link rel="stylesheet" href="css/html5reset.css"><link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -23,13 +26,32 @@
                 <li><a href="prep.html">Preparing</a></li>
                 <li><a href="starting.html" aria-current="page">Starting</a></li>
                 <li><a href="during.html">During</a></li>
+                <li><a href="feedback.html">Feedback</a></li>
             </ul>
         </nav>
     </header>
-  <main id="main" tabindex="-1">
+  <main id="main" class="with-rail" tabindex="-1">
 
     <section class="hero" aria-labelledby="page-title"><h1 id="page-title">Starting Your Experience</h1>
-  </section><section>
+  </section>
+    <!-- Stage rail: lifecycle navigation inspired by the GOV.UK "step by step" pattern (https://www.gov.uk/learn-to-drive-a-car); markup written with Claude Code (Anthropic). -->
+    <nav class="stage-rail" aria-label="Engaged learning stages">
+      <p class="rail-title">Your engaged learning journey</p>
+      <ol class="rail-stages">
+        <li><a href="prep.html"><span class="rail-num" aria-hidden="true">01</span> Preparing</a></li>
+        <li class="rail-current"><a href="starting.html" aria-current="page"><span class="rail-num" aria-hidden="true">02</span> Starting</a>
+          <ul class="rail-sections">
+            <li><a href="#purpose">Begin with Purpose and Shared Expectations</a></li>
+            <li><a href="#steps">Steps for Starting the Experience</a></li>
+            <li><a href="#resources">Resources for Your First Project Meeting</a></li>
+          </ul>
+        </li>
+        <li><a href="during.html"><span class="rail-num" aria-hidden="true">03</span> During</a></li>
+        <li class="rail-soon"><span class="rail-num" aria-hidden="true">04</span> Ending <span class="rail-note">(coming soon)</span></li>
+        <li class="rail-soon"><span class="rail-num" aria-hidden="true">05</span> After <span class="rail-note">(coming soon)</span></li>
+      </ol>
+    </nav>
+<section id="purpose" class="intro">
       <h2>Begin with Purpose and Shared Expectations</h2>
       <img src="images/umsi_asbchineseamericanmuseumchicago_2026_15.jpg" alt="Students gather around a laptop in a museum workspace." width="1400" height="931" loading="lazy" decoding="async">
 
@@ -41,7 +63,7 @@
       </p>
     </section>
 
-    <section>
+    <section id="steps" class="timeline">
       <h2>Steps for Starting the Experience</h2>
 
       <article class="step">
@@ -80,7 +102,7 @@
 
 
     
-    <section class="resource-list">
+    <section id="resources" class="resource-list">
       <h2>Resources for Your First Project Meeting</h2>
       <p>Bring these materials to your first team or partner meeting. Record decisions together and confirm responsibilities before beginning substantial work.</p>
       <ul>
@@ -101,6 +123,7 @@
     </footer>
 
     <script src="js/footer-year.js"></script>
+    <script src="js/stage-rail.js"></script>
 </body>
 
 </html>

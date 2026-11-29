@@ -6,18 +6,20 @@
 * {
   box-sizing: border-box;
 }
+/* Fonts from the U-M brand typography recommendations (https://brand.umich.edu/design-resources/typography/),
+   loaded from Google Fonts: Atkinson Hyperlegible for body text, Montserrat for headings. */
 body {
   margin: 0;
   background: #ffffff;
   color: #00274c;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Atkinson Hyperlegible", Arial, Helvetica, sans-serif;
   font-size: 1rem;
   line-height: 1.65;
 }
 header, footer {
   width: 100%;
 }
-main, .masthead, nav ul, footer p, footer address {
+main, .masthead, header nav ul, footer p, footer address {
   width: 92%;
   max-width: 72rem;
   margin-left: auto;
@@ -81,23 +83,23 @@ main:focus h1 {
   display: block;
   font-size: 1.1rem;
 }
-nav {
+header nav {
   border-top: 2px solid #00274c;
   border-bottom: 2px solid #00274c;
 }
-nav ul {
-  display: flex;
-  flex-wrap: wrap;
+/* Equal-width navigation (Deliverable #2 feedback): two columns on phones, so five items never leave one stretched item. */
+header nav ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   list-style: none;
   padding: 0;
   margin-top: 0;
   margin-bottom: 0;
 }
-nav li {
-  flex: 1 1 8rem;
+header nav li {
   margin: 0;
 }
-nav a {
+header nav a {
   display: block;
   min-height: 3.25rem;
   padding: .8rem 1rem;
@@ -105,15 +107,15 @@ nav a {
   font-weight: bold;
   text-decoration: none;
 }
-nav a[aria-current=page] {
+header nav a[aria-current=page] {
   background: #00274c;
   color: #ffcb05;
   text-decoration: underline;
 }
-nav a:focus-visible {
+header nav a:focus-visible {
   outline-offset: -5px;
 }
-nav a[aria-current=page]:focus-visible {
+header nav a[aria-current=page]:focus-visible {
   outline-color: #ffcb05;
 }
 main {
@@ -137,6 +139,7 @@ h3 {
 }
 h1, h2, h3 {
   overflow-wrap: break-word;
+  font-family: Montserrat, Arial, Helvetica, sans-serif;
 }
 p {
   margin-bottom: 1rem;
@@ -291,4 +294,330 @@ aside a {
   display: inline-block;
   padding-top: .3rem;
   padding-bottom: .3rem;
+}
+/* Tablet/desktop header: logo and navigation share one row on wide screens. */
+@media (min-width: 64rem) {
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    width: 92%;
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+  .masthead,
+  header nav ul {
+    width: auto;
+    margin: 0;
+  }
+  header nav {
+    border: 0;
+  }
+}
+/* 404 page: centered hero with a large error code, matching the site's hero and stage-link styles. */
+.not-found {
+  justify-items: center;
+  text-align: center;
+}
+.not-found > p {
+  max-width: 36rem;
+}
+.not-found .error-code {
+  font-size: 6rem;
+  font-weight: bold;
+  line-height: 1;
+  margin-bottom: .5rem;
+}
+.not-found h1 {
+  margin-bottom: 1rem;
+}
+.not-found .home-link {
+  justify-self: center;
+  display: inline-block;
+  min-height: 2.75rem;
+  padding: .6rem .8rem;
+  background: #ffcb05;
+  font-weight: bold;
+  border-bottom: 2px solid #00274c;
+}
+@media (min-width: 64rem) {
+  .not-found .error-code {
+    font-size: 9rem;
+  }
+}
+
+/* Feedback form: labels above fields, large touch targets, and visible error states.
+   Error styling follows the GOV.UK Design System error message pattern:
+   https://design-system.service.gov.uk/components/error-message/ */
+.feedback form {
+  max-width: 40rem;
+}
+.feedback fieldset {
+  border: 0;
+  border-top: 1px solid #00274c;
+  margin: 0 0 1.5rem;
+  padding: 1rem 0 0;
+}
+/* Floating the legend keeps it below the fieldset's top border instead of sitting on the line. */
+.feedback legend {
+  float: left;
+  width: 100%;
+  font-size: 1.25rem;
+  font-weight: bold;
+  padding: 0;
+  margin-bottom: .75rem;
+}
+.feedback legend + * {
+  clear: both;
+}
+.field {
+  margin-bottom: 1.25rem;
+}
+.field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: .35rem;
+}
+.required-mark {
+  font-weight: normal;
+}
+.feedback input[type="text"],
+.feedback input[type="email"],
+.feedback select,
+.feedback textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .5rem .65rem;
+  border: 2px solid #00274c;
+  border-radius: 0;
+  background: #ffffff;
+  color: #00274c;
+  font: inherit;
+}
+.choice {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+}
+.choice input {
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  accent-color: #00274c;
+}
+.char-count {
+  font-size: .9rem;
+  margin: .35rem 0 0;
+}
+.feedback button {
+  min-height: 2.75rem;
+  padding: .6rem 1.2rem;
+  border: 0;
+  border-bottom: 2px solid #00274c;
+  background: #ffcb05;
+  color: #00274c;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.feedback button:hover {
+  background: #00274c;
+  color: #ffcb05;
+}
+.feedback button:disabled {
+  cursor: wait;
+}
+.feedback .has-error {
+  border-left: 4px solid #9a3324;
+  padding-left: .85rem;
+}
+.field-error {
+  color: #9a3324;
+  font-weight: bold;
+  margin: 0 0 .35rem;
+}
+.feedback .has-error input,
+.feedback .has-error select,
+.feedback .has-error textarea {
+  border-color: #9a3324;
+}
+.error-summary {
+  border: 4px solid #9a3324;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.error-summary h3 {
+  margin-bottom: .5rem;
+}
+.error-summary ul {
+  margin: 0;
+}
+.error-summary a {
+  color: #9a3324;
+  font-weight: bold;
+}
+.form-status:empty {
+  display: none;
+}
+.form-status {
+  font-weight: bold;
+}
+
+/* Content layout (Deliverable #2 feedback): Grid arranges the content itself, and styling follows the content.
+   Ordered steps form a numbered timeline; unordered topics are plain cards without numbers.
+   Stage rail layout inspired by the GOV.UK "step by step" pattern: https://www.gov.uk/learn-to-drive-a-car
+   Written with Claude Code (Anthropic). */
+.topic {
+  border-top: 4px solid #ffcb05;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+.topic p:last-child {
+  margin-bottom: 0;
+}
+.timeline > .step {
+  grid-column: 1 / -1;
+  position: relative;
+  border-top: 0;
+}
+.timeline > .step::before {
+  content: "";
+  position: absolute;
+  top: 3.6rem;
+  bottom: 0;
+  left: 1.05rem;
+  border-left: 3px solid #ffcb05;
+}
+.timeline > .step:last-of-type::before {
+  display: none;
+}
+.resource-list > ul {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding-left: 0;
+}
+.resource-list > ul > li {
+  border-left: 4px solid #ffcb05;
+  padding-left: .85rem;
+  margin: 0;
+}
+.stage-rail {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+main > section[id] {
+  scroll-margin-top: 1rem;
+}
+@media (min-width: 48rem) {
+  header nav ul {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .intro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .intro > img {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .intro > p {
+    grid-column: 2;
+  }
+  .resource-list > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 64rem) {
+  header nav ul {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  main.with-rail {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  main.with-rail > * {
+    grid-column: 2;
+  }
+  main.with-rail > .hero {
+    grid-column: 1 / -1;
+  }
+  main.with-rail > .stage-rail {
+    display: block;
+    grid-column: 1;
+    grid-row: 2 / span 10;
+    align-self: start;
+    position: sticky;
+    top: 1rem;
+    border-top: 4px solid #00274c;
+    padding-top: 1rem;
+  }
+  .rail-title {
+    font-family: Montserrat, Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    font-size: .95rem;
+  }
+  .rail-stages,
+  .rail-sections {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  .rail-stages > li {
+    margin: 0;
+    border-left: 3px solid #ffcb05;
+  }
+  .rail-stages > li > a,
+  .rail-soon {
+    display: block;
+    min-height: 2.75rem;
+    padding: .55rem .75rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+  .rail-stages a[aria-current=page] {
+    background: #00274c;
+    color: #ffcb05;
+  }
+  .rail-num {
+    display: inline-block;
+    min-width: 1.75rem;
+    font-family: Montserrat, Arial, Helvetica, sans-serif;
+  }
+  .rail-soon {
+    font-weight: normal;
+    border-left: 3px dashed #00274c;
+    margin-left: -3px;
+  }
+  .rail-note {
+    font-size: .85rem;
+  }
+  .rail-sections {
+    padding: .5rem 0 .75rem;
+  }
+  .rail-sections li {
+    margin: 0;
+  }
+  .rail-sections a {
+    display: block;
+    padding: .35rem .75rem .35rem 2.5rem;
+    font-size: .9rem;
+    line-height: 1.35;
+    text-decoration: none;
+    border-left: 4px solid transparent;
+    margin-left: -3px;
+  }
+  .rail-sections a.is-active {
+    border-left-color: #00274c;
+    font-weight: bold;
+    text-decoration: underline;
+  }
 }

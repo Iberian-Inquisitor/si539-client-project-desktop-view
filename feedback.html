@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!-- Feedback form adapted from the student's SI 539 W11 discussion form:
+     https://github.com/Iberian-Inquisitor/SI-539-F26-W11-Discussion-Form-
+     Page structure follows the site's other pages; accessible validation markup and script written with Claude Code (Anthropic).
+     Form handling: Formspree, https://formspree.io/ -->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your Feedback | UMSI Engaged Learning</title>
+    <!-- Google Fonts: Atkinson Hyperlegible and Montserrat, recommended by https://brand.umich.edu/design-resources/typography/ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;family=Montserrat:wght@600;700&amp;display=swap">
+    <link rel="stylesheet" href="css/html5reset.css"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+  <a href="#main" class="skip-link">Skip to Main Content</a>
+        <div class="masthead"><img src="images/umsi_signature_vertical_informal_solidblue.jpg" alt="University of Michigan School of Information" width="400" height="400">
+        <p class="brand">UNIVERSITY OF MICHIGAN<strong>Engaged Learning</strong>Student resource guide</p></div><nav aria-label="Main navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="prep.html">Preparing</a></li>
+                <li><a href="starting.html">Starting</a></li>
+                <li><a href="during.html">During</a></li>
+                <li><a href="feedback.html" aria-current="page">Feedback</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="page-title"><h1 id="page-title">Share Your Feedback</h1>
+    </section>
+
+    <section class="feedback">
+      <h2>Help Us Improve These Resources</h2>
+      <p>Tell the Engaged Learning Office what worked, what was missing, or what you wish you had known earlier. Fields marked <span class="required-mark">(required)</span> must be filled in.</p>
+
+      <div id="form-errors" class="error-summary" tabindex="-1" hidden>
+        <h3>Please fix the following:</h3>
+        <ul></ul>
+      </div>
+      <p id="form-status" class="form-status" role="status"></p>
+
+      <form id="feedback-form" action="https://formspree.io/f/xzerzazg" method="post">
+        <fieldset>
+          <legend>About you</legend>
+          <div class="field">
+            <label for="first-name">First name <span class="required-mark">(required)</span></label>
+            <input type="text" id="first-name" name="first-name" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="last-name">Last name <span class="required-mark">(required)</span></label>
+            <input type="text" id="last-name" name="last-name" autocomplete="family-name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email address <span class="required-mark">(required)</span></label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="program">Academic program <span class="required-mark">(required)</span></label>
+            <select id="program" name="program" required>
+              <option value="">Select your program</option>
+              <option value="bsi">BSI</option>
+              <option value="msi">MSI</option>
+              <option value="mhi">MHI</option>
+              <option value="phd">PhD</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </fieldset>
+
+        <fieldset id="stage-group" class="choice-group">
+          <legend>Current or most recent project stage <span class="required-mark">(required)</span></legend>
+          <div class="choice">
+            <input type="radio" id="stage-preparing" name="stage" value="preparing" required>
+            <label for="stage-preparing">Preparing for the experience</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="stage-starting" name="stage" value="starting">
+            <label for="stage-starting">Starting the experience</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="stage-during" name="stage" value="during">
+            <label for="stage-during">During the experience</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="stage-ending" name="stage" value="ending">
+            <label for="stage-ending">Ending the experience</label>
+          </div>
+          <div class="choice">
+            <input type="radio" id="stage-after" name="stage" value="after">
+            <label for="stage-after">After the experience</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Your feedback</legend>
+          <div class="field">
+            <label for="feedback">What should we know? <span class="required-mark">(required)</span></label>
+            <textarea id="feedback" name="feedback" rows="6" maxlength="1000" aria-describedby="feedback-count" required></textarea>
+            <p id="feedback-count" class="char-count">Up to 1000 characters.</p>
+          </div>
+        </fieldset>
+
+        <button type="submit">Submit feedback</button>
+      </form>
+    </section>
+    </main>
+    <footer>
+        <p>University of Michigan School of Information | <a href="https://www.si.umich.edu/programs/engaged-learning/about-engaged-learning-office">Engaged Learning Office </a></p>
+      <address>
+        <a href="mailto:umsi.engagement@umich.edu">umsi.engagement@umich.edu</a>
+      </address>
+      <p>© <span id="current-year">2026</span> Regents of the University of Michigan</p>
+    </footer>
+    <script src="js/footer-year.js"></script>
+    <script src="js/feedback-form.js"></script>
+</body>
+</html>
