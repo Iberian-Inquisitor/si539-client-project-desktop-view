@@ -621,3 +621,132 @@ main > section[id] {
     text-decoration: underline;
   }
 }
+
+/* Swiss-style Home and Feedback layouts: poster-size type, an asymmetric 12-column grid, and solid brand color blocks.
+   Inspired by the International Typographic Style as seen on Swissted (https://www.swissted.com)
+   and Pentagram (https://www.pentagram.com). Written with Claude Code (Anthropic). */
+@media (min-width: 48rem) {
+  .swiss-home .stage-links .step {
+    border-top: 0;
+    padding: 1.5rem;
+    grid-template-columns: 1fr;
+    align-content: space-between;
+  }
+  .swiss-home .stage-links .step > * {
+    grid-column: 1;
+  }
+  .swiss-home .stage-links .step > .step-number {
+    grid-row: auto;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+    font-family: Montserrat, Arial, Helvetica, sans-serif;
+  }
+  .swiss-home .stage-links .step:nth-of-type(1) {
+    background: #ffcb05;
+  }
+  .swiss-home .stage-links .step:nth-of-type(1) > a {
+    background: #00274c;
+    color: #ffcb05;
+    border-bottom-color: #00274c;
+  }
+  .swiss-home .stage-links .step:nth-of-type(2) {
+    background: #00274c;
+    color: #ffffff;
+  }
+  .swiss-home .stage-links .step:nth-of-type(2) > .step-number,
+  .swiss-home .stage-links .step:nth-of-type(2) > h3 {
+    color: #ffcb05;
+  }
+  .swiss-home .stage-links .step:nth-of-type(2) :focus-visible {
+    outline-color: #ffcb05;
+  }
+  .swiss-home .stage-links .step:nth-of-type(3) {
+    border: 4px solid #00274c;
+  }
+  .media-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .media-split > p,
+  .media-split > ul {
+    grid-column: 1;
+  }
+  .media-split > img,
+  .media-split > iframe {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    margin-top: 0;
+    max-width: none;
+  }
+}
+@media (min-width: 64rem) {
+  .swiss-home .hero {
+    border-bottom: 8px solid #00274c;
+    padding-bottom: 1.5rem;
+  }
+  .swiss-home .hero h1 {
+    font-size: 7rem;
+    line-height: .95;
+    letter-spacing: -.03em;
+  }
+  .swiss-home .stage-links {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .swiss-home .stage-links > h2,
+  .swiss-home .stage-links > p {
+    grid-column: 1 / span 5;
+  }
+  .swiss-home .stage-links > h2 {
+    font-size: 2.5rem;
+    align-self: end;
+  }
+  .swiss-home .stage-links .step:nth-of-type(1) {
+    grid-column: 6 / span 7;
+    grid-row: 1 / span 2;
+    min-height: 18rem;
+  }
+  .swiss-home .stage-links .step:nth-of-type(1) > .step-number {
+    font-size: 7rem;
+  }
+  .swiss-home .stage-links .step:nth-of-type(2) {
+    grid-column: 1 / span 6;
+  }
+  .swiss-home .stage-links .step:nth-of-type(3) {
+    grid-column: 7 / span 6;
+  }
+  .swiss-home {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 3rem;
+  }
+  .swiss-home > * {
+    grid-column: 1 / -1;
+  }
+  .swiss-home > .about {
+    grid-column: 1;
+  }
+  .swiss-home > aside {
+    grid-column: 2;
+    align-self: start;
+  }
+  .feedback {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 3rem;
+  }
+  .feedback > .feedback-intro {
+    grid-column: 1;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+  }
+  .feedback > .feedback-body {
+    grid-column: 2;
+  }
+  .feedback-intro h2 {
+    font-size: 3rem;
+    line-height: 1;
+    letter-spacing: -.02em;
+  }
+}
